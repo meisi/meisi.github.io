@@ -38,7 +38,7 @@ function neighbors(id){return mapEdges.flatMap(([a,b])=>a===id?[b]:b===id?[a]:[]
 function shortestPath(from,to){const queue=[[from]],seen=new Set([from]);for(let i=0;i<queue.length;i++){const path=queue[i],last=path[path.length-1];if(last===to)return path;for(const n of neighbors(last))if(!seen.has(n)){seen.add(n);queue.push([...path,n])}}return []}
 const graph=document.querySelector('#paper-graph'),detail=document.querySelector('#node-detail'),findNode=document.querySelector('#map-find');
 let selected='a0',quest=null,zoom=1,missionIndex=-1;
-const missions=[['p5','a1'],['p7','a3'],['p2','a2'],['p6','a3'],['p3','a1'],['p1','a1']];
+const missions=[['p5','a1'],['p7','a3'],['p2','a2'],['p6','a3'],['p3','a1'],['p1','a1'],['p135','a0']];
 const ns='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs={}){const el=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);return el}
 function htmlEl(tag,text,cls){const el=document.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;return el}

@@ -1,7 +1,7 @@
 {
   "source": "https://scholar.google.com/citations?user=HlJUn4EAAAAJ&hl=en",
   "retrieved": "2026-10-28",
-  "count": 135,
+  "count": 136,
   "notes": "135 profile entries; versions, incomplete metadata, and duplicates retained. Topic tags are provisional title-based associations.",
   "papers": [
     {
@@ -2212,6 +2212,29 @@
       "source": "Google Scholar",
       "importedOn": "2026-10-28",
       "classificationNote": "Provisional topic association based on the title; not a citation relationship."
+    },
+    {
+      "title": "A future-oriented executive control design framework for immersive virtual reality interventions: development and randomized controlled evaluation",
+      "authors": "Li Zheng, Tingting Ma, Aihua Cao, Mei Si",
+      "year": 2026,
+      "venue": "Frontiers in Virtual Reality, 7, 1946472",
+      "url": "https://doi.org/10.3389/frvir.2026.1946472",
+      "doi": "10.3389/frvir.2026.1946472",
+      "source": "Frontiers in Virtual Reality",
+      "verifiedOn": "2026-12-08",
+      "importedOn": "2026-12-08",
+      "citations": null,
+      "areaIds": [
+        "a5"
+      ],
+      "topic": "Health & behavior",
+      "classificationNote": "Provisional topic association based on the title and publisher abstract; not a citation relationship."
     }
-  ]
+  ],
+  "lastChecked": "2026-12-08",
+  "lastCheckSources": [
+    "https://faculty.rpi.edu/mei-si",
+    "https://doi.org/10.3389/frvir.2026.1946472"
+  ],
+  "lastCheckNote": "Google Scholar could not be accessed on December 8, 2026. Added one missing record verified through RPI and the publisher; this is not a complete Scholar refresh."
 }

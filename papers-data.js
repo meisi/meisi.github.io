@@ -1,4 +1,3 @@
-/* Public Scholar profile snapshot: 2026-10-28. Entries and variants retained as listed. */
 const papers=[
   {
     "authors": "M Si",
@@ -2208,5 +2207,22 @@ const papers=[
     "source": "Google Scholar",
     "importedOn": "2026-10-28",
     "classificationNote": "Provisional topic association based on the title; not a citation relationship."
+  },
+  {
+    "title": "A future-oriented executive control design framework for immersive virtual reality interventions: development and randomized controlled evaluation",
+    "authors": "Li Zheng, Tingting Ma, Aihua Cao, Mei Si",
+    "year": 2026,
+    "venue": "Frontiers in Virtual Reality, 7, 1946472",
+    "url": "https://doi.org/10.3389/frvir.2026.1946472",
+    "doi": "10.3389/frvir.2026.1946472",
+    "source": "Frontiers in Virtual Reality",
+    "verifiedOn": "2026-12-08",
+    "importedOn": "2026-12-08",
+    "citations": null,
+    "areaIds": [
+      "a5"
+    ],
+    "topic": "Health & behavior",
+    "classificationNote": "Provisional topic association based on the title and publisher abstract; not a citation relationship."
   }
 ];
