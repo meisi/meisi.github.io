@@ -138,7 +138,10 @@ const papers=[
       "year": "2024"
     },
     "metadataUpdatedOn": "2026-12-08",
-    "metadataSource": "User-provided Google Scholar BibTeX export"
+    "metadataSource": "User-provided Google Scholar BibTeX export",
+    "pageUrl": "/papers/reflections-and-resonance/",
+    "pageSummary": "Two language-model agents work together to improve story annotation. One develops prompts for extracting story information; the other reconstructs the story and returns feedback. The paper introduces the StorySense corpus of 615 annotated stories and illustrates how the annotations can support analysis of story arcs.",
+    "paperRecordUrl": "https://aclanthology.org/2024.lrec-main.1206/"
   },
   {
     "authors": "Matthew Pisano, Peter Ly, Abraham Sanders, Bingsheng Yao, Dakuo Wang, Tomek Strzalkowski, Mei Si",
@@ -165,7 +168,10 @@ const papers=[
       "year": "2023"
     },
     "metadataUpdatedOn": "2026-12-08",
-    "metadataSource": "User-provided Google Scholar BibTeX export"
+    "metadataSource": "User-provided Google Scholar BibTeX export",
+    "pageUrl": "/papers/bergeron/",
+    "pageSummary": "Bergeron adds a second language model as a guardian around a primary model. It checks incoming requests and outgoing responses to help resist adversarial attacks without further parameter fine-tuning. The paper evaluates this approach with commercial and open-source models; its reported robustness findings apply to those evaluated settings.",
+    "paperRecordUrl": "https://arxiv.org/abs/2312.00029"
   },
   {
     "authors": "Yuetian Chen, Ruohua Li, Bowen Shi, Peiru Liu, Mei Si",
@@ -220,7 +226,10 @@ const papers=[
       "organization": "arXiv preprint arXiv:2201.09880"
     },
     "metadataUpdatedOn": "2026-12-08",
-    "metadataSource": "User-provided Google Scholar BibTeX export"
+    "metadataSource": "User-provided Google Scholar BibTeX export",
+    "pageUrl": "/papers/image-understanding-sensemaking-narrative/",
+    "pageSummary": "This paper connects theories of sensemaking and narrative to computational image understanding. It describes a visual storytelling system that uses these ideas to organize information into an interpretation, and discusses examples from the implementation. The emphasis is on how narrative context can support understanding beyond isolated visual observations.",
+    "paperRecordUrl": "https://arxiv.org/abs/2201.09880"
   },
   {
     "authors": "Owen Lockwood, Mei Si",
@@ -462,7 +471,10 @@ const papers=[
       "year": "2021"
     },
     "metadataUpdatedOn": "2026-12-08",
-    "metadataSource": "User-provided Google Scholar BibTeX export"
+    "metadataSource": "User-provided Google Scholar BibTeX export",
+    "pageUrl": "/papers/hybrid-quantum-classical-atari/",
+    "pageSummary": "This study explores a neural-network encoder that converts Atari pixel observations into inputs for a quantum variational circuit within a Double Deep Q Network. The tested hybrid models did not achieve meaningful results on Breakout and Pong. These negative results help identify limitations of small hybrid quantum-classical systems rather than establishing a quantum advantage.",
+    "paperRecordUrl": "https://proceedings.mlr.press/v148/lockwood21a.html"
   },
   {
     "authors": "M Si, SC Marsella, DV Pynadath",
@@ -883,7 +895,10 @@ const papers=[
       "year": "2022"
     },
     "metadataUpdatedOn": "2026-12-08",
-    "metadataSource": "User-provided Google Scholar BibTeX export"
+    "metadataSource": "User-provided Google Scholar BibTeX export",
+    "pageUrl": "/papers/progression-aware-dialogue-agent/",
+    "pageSummary": "A relevant reply does not necessarily move a conversation toward its goal. This paper proposes a global dialogue state, a task-specific progression function, and a planning mechanism that compares possible dialogue continuations. Together, they allow an agent to use estimates of conversational progress when selecting its next response.",
+    "paperRecordUrl": "https://aclanthology.org/2022.naacl-main.87/"
   },
   {
     "authors": "M Si, SC Marsella, MO Riedl",
@@ -3362,7 +3377,10 @@ const papers=[
       "publisher": "Frontiers Media SA"
     },
     "metadataUpdatedOn": "2026-12-08",
-    "metadataSource": "User-provided Google Scholar BibTeX export"
+    "metadataSource": "User-provided Google Scholar BibTeX export",
+    "pageUrl": "/papers/future-oriented-executive-control-vr/",
+    "pageSummary": "The Future-Oriented Executive Control framework connects cognitive theory with the design of immersive VR activities. A randomized evaluation involving 80 children with ADHD compared conventional executive-function training with training supplemented by the VR intervention. The study reports additional improvements in several domains, but not uniformly across all measures; the findings provide preliminary support for the framework.",
+    "paperRecordUrl": "https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1946472/full"
   },
   {
     "title": "Repair-Aware Validation for Long-Horizon Narrative and Planning Agents",
