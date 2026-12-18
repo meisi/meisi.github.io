@@ -1,172 +1,119 @@
-<!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Bread Rise</title>
-    <link rel="shortcut icon" href="../breadraise/TemplateData/favicon.ico">
-    <link rel="stylesheet" href="../breadraise/TemplateData/style.css">
-  </head>
-  <body>
-    <div id="unity-container" class="unity-desktop">
-      <div id="unity-fullscreen-container">
-        <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
-        <div id="unity-loading-container">
-          <div id="unity-loading-bar">
-            <div id="unity-logo"></div>
-            <div id="unity-progress-bar-empty">
-              <div id="unity-progress-bar-full"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title"><a style="color:#2f6575" href="Credits.txt" target="_blank" rel="noopener">Credits</a> · Bread Rise</div>
-      </div>
-    </div>
-    <script>
-      let canvas = document.querySelector("#unity-canvas");
-      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
-
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        var warningBanner = document.querySelector("#unity-warning");
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bread Rise · Ten days in thirty minutes</title>
+<link rel="icon" href="../breadraise/TemplateData/favicon.ico">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7efdf;color:#462f22;min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:16px system-ui,sans-serif}
+main{width:min(100%,1280px,calc((100dvh - 56px)*1.77778))}
+#unity-fullscreen-container{aspect-ratio:16/9;position:relative;background:#32241f;overflow:hidden;box-shadow:0 8px 30px #5d42231a}
+#unity-fullscreen-container:fullscreen{width:100%;height:100%}
+canvas{display:block;width:100%;height:100%;outline:none}
+#wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 55% 10%,#356776,#193e49);color:#fff3dc}
+#wait[hidden],button[hidden]{display:none}
+h1{font:normal clamp(30px,6vw,80px) Georgia,serif;letter-spacing:-.04em;margin:0}
+p{margin:.4em 0;font-size:clamp(13px,1.4vw,17px)}
+progress{accent-color:#efba6d;width:min(72vw,360px);height:12px;margin:20px auto 6px}
+#status{max-width:75vw;font-variant-numeric:tabular-nums}
+footer{display:flex;align-items:center;height:54px;gap:18px;padding:0 12px;font-size:14px}
+footer strong{font:600 18px Georgia,serif;margin-right:auto}
+a,button{color:#184f61;font:inherit;font-weight:600}
+button{border:0;background:transparent;padding:9px;cursor:pointer}
+button:hover,a:hover{text-decoration:underline}
+#retry{margin:6px auto;background:#fff3dc;border-radius:8px}
+#help{position:absolute;bottom:8%;width:100%;font-size:13px}
+#problem{position:absolute;bottom:0;background:#fff3dc;max-width:100%;padding:12px}
+#problem:empty{display:none}
+@media(max-width:830px),(max-height:520px){#help,.keys{display:none}footer{gap:8px}}
+@media(max-width:500px){footer strong{font-size:15px}footer{font-size:12px;padding:0 4px}}
+</style>
+</head>
+<body>
+<main>
+<div id="unity-fullscreen-container">
+<canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Bread Rise game. Move with WASD, interact with E, talk with R, get a hint with H."></canvas>
+<section id="wait">
+<h1>Bread Rise</h1>
+<p>Ten days in thirty minutes</p>
+<progress max="100" value="0" aria-label="Loading game"></progress>
+<p id="status" role="status">Preparing Crumbhaven…</p>
+<button id="retry" hidden>Try again</button>
+<p id="help">Use a keyboard and mouse to play. Progress saves at the start of each morning.</p>
+</section>
+<div id="problem" role="alert"></div>
+</div>
+<footer><strong>Bread Rise</strong><span class="keys">WASD Move · E Interact · R Talk · H Hint · M Map</span><a href="Credits.txt" target="_blank" rel="noopener">Credits</a><button id="full" disabled>Full screen ↗</button></footer>
+</main>
+<script>
+const canvas=document.querySelector('canvas'), panel=document.querySelector('#wait'),
+  progress=document.querySelector('progress'), message=document.querySelector('#status'),
+  retry=document.querySelector('#retry'), full=document.querySelector('#full');
+const total=46348344, version='8cdaeca2ef95';
+const asset=ext=>'../breadraise/Build/breadraise.'+ext+'?v='+version;
+let received=0;
+retry.onclick=()=>location.reload();
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.addEventListener('pointerdown',()=>canvas.focus({preventScroll:true}));
+function fail(reason){
+  console.error(reason);
+  panel.hidden=false;
+  message.textContent=reason;
+  retry.hidden=false;
+  progress.hidden=true;
+}
+canvas.addEventListener('webglcontextlost',()=>fail('Graphics interrupted. Reload to return to the last saved morning.'));
+async function getAsset(ext,mime){
+  const response=await fetch(asset(ext));
+  if(!response.ok)throw Error('HTTP '+response.status+' for '+ext);
+  const monitor=new TransformStream({transform(chunk,out){
+    received+=chunk.byteLength;
+    progress.value=Math.min(80,received/total*80);
+    const mb=n=>(n/1000000).toFixed(1);
+    message.textContent=received>=total?'Unpacking the town…':'Loading '+mb(received)+' of '+mb(total)+' MB';
+    out.enqueue(chunk);
+  }});
+  let stream=response.body.pipeThrough(monitor);
+  if(!/gzip/i.test(response.headers.get('content-encoding')||''))stream=stream.pipeThrough(new DecompressionStream('gzip'));
+  return URL.createObjectURL(await new Response(stream,{headers:{'Content-Type':mime}}).blob());
+}
+async function start(){
+  if(!window.DecompressionStream||!window.TransformStream||!window.WebGL2RenderingContext){
+    fail('Please open Bread Rise in an up-to-date desktop browser with WebGL 2 enabled.');return;
+  }
+  try{
+    const [dataUrl,frameworkUrl,codeUrl]=await Promise.all([
+      getAsset('data.gz','application/octet-stream'),
+      getAsset('framework.js.gz','application/javascript'),
+      getAsset('wasm.gz','application/wasm')]);
+    const instance=await createUnityInstance(canvas,{
+      dataUrl,frameworkUrl,codeUrl,arguments:[],streamingAssetsUrl:'StreamingAssets',
+      fullscreenElementID:'unity-fullscreen-container',companyName:'Crumbhaven',productName:'Bread Rise',productVersion:'1.0',
+      devicePixelRatio:Math.min(1.5,window.devicePixelRatio||1),
+      showBanner(msg,type){
+        if(type==='error')document.querySelector('#problem').textContent=msg;
+        else console.warn(msg);
       }
-
-      var buildUrl = "../breadraise/Build";
-      var loaderUrl = buildUrl + "/breadraise.loader.js?v=dd0cbbfb8638";
-      var config = {
-        arguments: [],
-        streamingAssetsUrl: "StreamingAssets",
-
-        // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
-        // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
-        // explicitly point to the element tree root that is displayed in fullscreen mode.
-        fullscreenElementID: "unity-fullscreen-container",
-
-        companyName: "Crumbhaven",
-        productName: "Bread Rise",
-        productVersion: "1.0",
-        showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
-      };
-
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        document.querySelector("#unity-container").className = "unity-mobile";
-        canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
-
-
-      } else {
-        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "960px";
-        fullscreenContainer.style.height = "600px";
-      }
-
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = async () => {
-        const loadingContainer = document.querySelector("#unity-loading-container");
-        const progressBarFull = document.querySelector("#unity-progress-bar-full");
-
-        loadingContainer.style.display = "block";
-        async function unpack(files, type) {
-          const responses = await Promise.all(files.map(async file => {
-            const response = await fetch(buildUrl + "/" + file + "?v=dd0cbbfb8638");
-            if (!response.ok) throw new Error(file + " returned HTTP " + response.status);
-            return response.blob();
-          }));
-          const stream = new Blob(responses).stream().pipeThrough(new DecompressionStream("gzip"));
-          return URL.createObjectURL(await new Response(stream, {
-            headers: { "Content-Type": type }
-          }).blob());
-        }
-
-        try {
-          [config.dataUrl, config.frameworkUrl, config.codeUrl] = await Promise.all([
-            unpack(["breadraise.data.gz"], "application/octet-stream"),
-            unpack(["breadraise.framework.js.gz"], "application/javascript"),
-            unpack(["breadraise.wasm.gz"], "application/wasm")
-          ]);
-        } catch (error) {
-          unityShowBanner("Couldn't load Bread Rise: " + error.message, "error");
-          return;
-        }
-
-        createUnityInstance(canvas, config, (progress) => {
-          if (progress < 1) {
-            loadingContainer.style.display = "block";
-            progressBarFull.style.width = 100 * progress + "%";
-          } else {
-            loadingContainer.style.display = "none";
-          }
-        }).then((unityInstance) => {
-                canvas.dataset.ready = "true";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                unityShowBanner(String(message), "error");
-              });
-            };
-
-      document.body.appendChild(script);
-
-    </script>
-  </body>
+    },value=>{progress.value=80+20*value;message.textContent='Opening the kitchen…'});
+    panel.hidden=true;
+    canvas.dataset.ready='true';
+    full.disabled=false;
+    full.onclick=()=>{canvas.focus();instance.SetFullscreen(1)};
+    canvas.focus({preventScroll:true});
+    URL.revokeObjectURL(dataUrl);
+    URL.revokeObjectURL(codeUrl);
+  }catch(err){
+    console.error(err);
+    fail('The game could not load. Check your connection and browser graphics settings, then try again.');
+  }
+}
+const loader=document.createElement('script');
+loader.src=asset('loader.js');
+loader.onerror=()=>fail('Could not reach the game. Check your connection and try again.');
+loader.onload=start;
+document.body.appendChild(loader);
+</script>
+</body>
 </html>
