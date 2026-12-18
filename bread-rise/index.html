@@ -57,7 +57,7 @@
       }
 
       var buildUrl = "../breadraise/Build";
-      var loaderUrl = buildUrl + "/breadraise.loader.js?v=6b09082e490c";
+      var loaderUrl = buildUrl + "/breadraise.loader.js?v=dd0cbbfb8638";
       var config = {
         arguments: [],
         streamingAssetsUrl: "StreamingAssets",
@@ -126,7 +126,7 @@
         loadingContainer.style.display = "block";
         async function unpack(files, type) {
           const responses = await Promise.all(files.map(async file => {
-            const response = await fetch(buildUrl + "/" + file + "?v=6b09082e490c");
+            const response = await fetch(buildUrl + "/" + file + "?v=dd0cbbfb8638");
             if (!response.ok) throw new Error(file + " returned HTTP " + response.status);
             return response.blob();
           }));

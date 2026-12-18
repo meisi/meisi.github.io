@@ -2,6 +2,8 @@ Bread Rise | Credits and licenses
 
 # Bread Rise credits
 
+Design and direction by Mei Si. Built with Unity 6, Cinemachine and Recorder. Mei Si directed and reviewed AI-assisted design and programming.
+
 ## External assets
 
 | Asset | Use and source | License |
