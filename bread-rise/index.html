@@ -24,7 +24,7 @@
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Bread Rise</div>
+        <div id="unity-build-title"><a style="color:#2f6575" href="Credits.txt" target="_blank" rel="noopener">Credits</a> · Bread Rise</div>
       </div>
     </div>
     <script>
@@ -57,7 +57,7 @@
       }
 
       var buildUrl = "../breadraise/Build";
-      var loaderUrl = buildUrl + "/breadraise.loader.js";
+      var loaderUrl = buildUrl + "/breadraise.loader.js?v=6b09082e490c";
       var config = {
         arguments: [],
         streamingAssetsUrl: "StreamingAssets",
@@ -126,7 +126,7 @@
         loadingContainer.style.display = "block";
         async function unpack(files, type) {
           const responses = await Promise.all(files.map(async file => {
-            const response = await fetch(buildUrl + "/" + file);
+            const response = await fetch(buildUrl + "/" + file + "?v=6b09082e490c");
             if (!response.ok) throw new Error(file + " returned HTTP " + response.status);
             return response.blob();
           }));
