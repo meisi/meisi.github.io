@@ -8,9 +8,9 @@ Design and direction by Mei Si. Built with Unity 6, Cinemachine and Recorder. Me
 
 | Asset | Use and source | License |
 | --- | --- | --- |
-| Ultimate Animated Character Pack, by Quaternius | Character meshes, skeletons and motion clips imported under `Assets/ThirdParty/Quaternius`. Pip uses Casual Male. Grandma's original Old Classy Female skeleton and motion clips drive her custom kitchen costume. [Pack page](https://quaternius.com/packs/ultimatedanimatedcharacter) · [Local source record](Assets/ThirdParty/Quaternius/SOURCE.md) | CC0 1.0 |
-| Food Kit, by Kenney | Food props and source models under `Assets/ThirdParty/Kenney`. [Pack page](https://kenney.nl/assets/food-kit) · [Local source record](Assets/ThirdParty/Kenney/SOURCE.md) | CC0 1.0 |
-| Furniture Kit, by Kenney | Kitchen furniture and source models under `Assets/ThirdParty/Kenney`. [Pack page](https://kenney.nl/assets/furniture-kit) · [Local source record](Assets/ThirdParty/Kenney/SOURCE.md) | CC0 1.0 |
+| Ultimate Animated Character Pack, by Quaternius | Character meshes, skeletons and motion clips imported under `Assets/ThirdParty/Quaternius`. Pip uses Casual Male. Grandma's original Old Classy Female skeleton and motion clips drive her custom kitchen costume. [Pack page](https://quaternius.com/packs/ultimatedanimatedcharacter) · [Local source record](Assets/ThirdParty/Quaternius/SOURCE.md) · [CC0 legal text](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) | CC0 1.0 |
+| Food Kit, by Kenney | Food props and source models under `Assets/ThirdParty/Kenney`. [Pack page](https://kenney.nl/assets/food-kit) · [Local source record](Assets/ThirdParty/Kenney/SOURCE.md) · [Original license](Assets/ThirdParty/Kenney/food/License.txt) | CC0 1.0 |
+| Furniture Kit, by Kenney | Kitchen furniture and source models under `Assets/ThirdParty/Kenney`. [Pack page](https://kenney.nl/assets/furniture-kit) · [Local source record](Assets/ThirdParty/Kenney/SOURCE.md) · [Original license](Assets/ThirdParty/Kenney/furniture/License.txt) | CC0 1.0 |
 | Varela Round Regular | Menu and control labels. [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/varelaround) | [SIL OFL 1.1](Assets/VarelaRound-OFL.txt) |
 | DM Serif Display Regular | Bread Rise title and trailer. [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/dmserifdisplay) | [SIL OFL 1.1](Assets/DMSerifDisplay-OFL.txt) |
 | Unity LegacyRuntime.ttf | Built-in font loaded through Unity's Resources API. | Unity-provided engine resource |

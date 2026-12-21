@@ -18,6 +18,10 @@ h1{font:normal clamp(30px,6vw,80px) Georgia,serif;letter-spacing:-.04em;margin:0
 p{margin:.4em 0;font-size:clamp(13px,1.4vw,17px)}
 progress{accent-color:#efba6d;width:min(72vw,360px);height:12px;margin:20px auto 6px}
 #status{max-width:75vw;font-variant-numeric:tabular-nums}
+kbd{font:inherit;font-weight:700;color:#184f61}
+main{container-type:inline-size}
+@container (max-width:960px){.keys .extra{display:none}}
+@container (max-width:780px){.keys{display:none}}
 footer{display:flex;align-items:center;height:54px;gap:18px;padding:0 12px;font-size:14px}
 footer strong{font:600 18px Georgia,serif;margin-right:auto}
 a,button{color:#184f61;font:inherit;font-weight:600}
@@ -34,7 +38,7 @@ button:hover,a:hover{text-decoration:underline}
 <body>
 <main>
 <div id="unity-fullscreen-container">
-<canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Bread Rise game. Move with WASD, interact with E, talk with R, get a hint with H."></canvas>
+<canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Bread Rise game. Move with WASD, interact with E, talk with R, share with F, get a hint with H, open the map with M or the journal with J, and switch views with V."></canvas>
 <section id="wait">
 <h1>Bread Rise</h1>
 <p>Ten days in thirty minutes</p>
@@ -45,13 +49,13 @@ button:hover,a:hover{text-decoration:underline}
 </section>
 <div id="problem" role="alert"></div>
 </div>
-<footer><strong>Bread Rise</strong><span class="keys">WASD Move · E Interact · R Talk · H Hint · M Map</span><a href="Credits.txt" target="_blank" rel="noopener">Credits</a><button id="full" disabled>Full screen ↗</button></footer>
+<footer><strong>Bread Rise</strong><span class="keys"><kbd>WASD</kbd> Move · <kbd>E</kbd> Interact · <kbd>R</kbd> Talk<span class="extra"> · <kbd>F</kbd> Share · <kbd>V</kbd> View</span> · <kbd>H</kbd> Hint · <kbd>M</kbd> Map · <kbd>J</kbd> Journal</span><a href="Credits.txt" target="_blank" rel="noopener">Credits</a><button id="full" disabled>Full screen ↗</button></footer>
 </main>
 <script>
 const canvas=document.querySelector('canvas'), panel=document.querySelector('#wait'),
   progress=document.querySelector('progress'), message=document.querySelector('#status'),
   retry=document.querySelector('#retry'), full=document.querySelector('#full');
-const total=46350998, version='57fcff79cb41';
+const total=46359687, version='eb2f5865ec1f';
 const asset=ext=>'../breadraise/Build/breadraise.'+ext+'?v='+version;
 let received=0;
 retry.onclick=()=>location.reload();
